@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_maintenance_type_form" model="ir.ui.view">
+        <field name="name">housekeeping.maintenance.type.form</field>
+        <field name="model">hotel.maintenance.type</field>
+        <field name="arch" type="xml">
+            <form string="Maintenance Type">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="checklist" widget="many2many_checkboxes"/>
+                    </group>
+                    <notebook>
+                        <page string="Assigned Staff">
+                            <field name="staff_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <record id="view_maintenance_type_list" model="ir.ui.view">
+        <field name="name">housekeeping.maintenance.type.lsit</field>
+        <field name="model">hotel.maintenance.type</field>
+        <field name="arch" type="xml">
+            <list string="Maintenance Types">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hotel_housekeeping_maintenance_type_action" model="ir.actions.act_window">
+        <field name="name">Hotel Maintenance Type</field>
+        <field name="res_model">hotel.maintenance.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

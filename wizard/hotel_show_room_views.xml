@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<odoo>
+
+    <record id="hotel_show_room_hotel_action" model="ir.actions.act_window">
+        <field name="name">Hotel Show Room</field>
+        <field name="res_model">hotel.show.room</field>
+        <field name="view_mode">list, form</field>
+    </record>
+
+    <record id="hotel_show_room_view_form" model="ir.ui.view">
+        <field name="name">hotel.show.room.view.form</field>
+        <field name="model">hotel.show.room</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <sheet>
+                    <group>
+                        <field name="adults"/>
+                        <field name="childs" string="Children"/>
+                        <field name="check_in_date" string="Stay Dates" widget="daterange" options="{'end_date_field': 'check_out_date'}"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_find_room" type="object" string="Find Room" class="oe_highlight"/>
+                    <button special="cancel" string="Discard"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    
+</odoo>

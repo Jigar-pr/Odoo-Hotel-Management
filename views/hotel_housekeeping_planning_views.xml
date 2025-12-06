@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_housekeeping_planning_form" model="ir.ui.view">
+        <field name="name">housekeeping.planning.form</field>
+        <field name="model">hotel.housekeeping.planning</field>
+        <field name="arch" type="xml">
+            <form string="Housekeeping Planning">
+                <sheet>
+                    <group>
+                        <field name="date" />
+                        <field name="shift" />
+                        <field name="maintenance_type_id" />
+                    </group>
+                    <notebook>
+                        <page string="Assinged Staff">
+                            <field name="staff_ids" />
+                        </page>
+                        <page string="Assinged Rooms">
+                            <field name="room_ids" >
+                                <list>
+                                    <field name="hotel_id" />
+                                    <field name="room_number" />
+                                    <field name="room_type_id" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <record id="view_housekeeping_planning_list" model="ir.ui.view">
+        <field name="name">housekeeping.planning.lsit</field>
+        <field name="model">hotel.housekeeping.planning</field>
+        <field name="arch" type="xml">
+            <list string="Planning List">
+                <field name="date" />
+                <field name="shift" />
+                <field name="maintenance_type_id" />
+            </list>
+        </field>
+    </record>
+    
+    <record id="hotel_housekeeping_planning_action" model="ir.actions.act_window">
+        <field name="name">Hotel Housekeeping Planning</field>
+        <field name="res_model">hotel.housekeeping.planning</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

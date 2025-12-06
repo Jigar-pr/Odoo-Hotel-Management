@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <record id="view_housekeeping_service_form" model="ir.ui.view">
+        <field name="name">housekeeping.service.form</field>
+        <field name="model">hotel.housekeeping.service</field>
+        <field name="arch" type="xml">
+            <form string="Maintenance Service">
+                <sheet>
+
+                    <group>
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                        <field name="date" />
+                        <field name="maintenance_type_id" />
+                        <field name="room_id" />
+                        <field name="state" />
+                    </group>
+                    <notebook>
+                        <page string="Staff Assigned">
+                            <field name="staff_ids" />
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="hotel_housekeeping_services_action" model="ir.actions.act_window">
+        <field name="name">Hotel Housekeeping Service</field>
+        <field name="res_model">hotel.housekeeping.service</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

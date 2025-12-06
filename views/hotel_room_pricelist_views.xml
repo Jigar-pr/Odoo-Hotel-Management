@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+    <record id="hotel_room_price_action" model="ir.actions.act_window">
+        <field name="name">Room Pricelist</field>
+        <field name="res_model">hotel.room.pricelist</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!--       <record id="hotel_management_hotel_room_pricelist_view_list" model="ir.ui.view">-->
+    <!--        <field name="name">hotel.room.type.list.view</field>-->
+    <!--        <field name="model">hotel.room.type</field>-->
+    <!--        <field name="arch" type="xml">-->
+    <!--            <list>-->
+    <!--                <field name="name"/>-->
+    <!--                &lt;!&ndash;                <field name="start_date"/>&ndash;&gt;-->
+    <!--                <field name="price"/>-->
+    <!--            </list>-->
+    <!--        </field>-->
+    <!--    </record>-->
+
+    <record id="hotel_management_hotel_room_pricelist_view_form" model="ir.ui.view">
+        <field name="name">hotel.room.pricelist.form.view</field>
+        <field name="model">hotel.room.pricelist</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <h1>
+                                <field name="name" placeholder="e.g., USD Retailers..." required="1" />
+                            </h1>
+                            <field name="hotel_id" />
+                        </group>
+                        <notebook>
+                            <page string="Price Rules">
+                                <field name="item_ids">
+                                    <list>
+                                        <field name="room_type_id" string="Applied on" />
+                                        <!-- <field name="season_price" string="Price" /> -->
+                                        <!-- <field name="fixed_price" string="Price" /> -->
+                                        <!-- <field name="percent_price" string="Price" /> -->
+                                        <!-- <field name="min_rooms" string="Min Rooms"/> -->
+                                        <field name="total_price" string="Total Price" />
+                                        <field name="start_date" string="Start Date" />
+                                        <field name="end_date" string="End Date" />
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

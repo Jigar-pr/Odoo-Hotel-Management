@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<odoo>
+    <record id="hotel_guest_action" model="ir.actions.act_window">
+        <field name="name">Hotel Guests</field>
+        <field name="res_model">hotel.guest</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="hotel_guest_view_list" model="ir.ui.view">
+        <field name="name">hotel.guest.list.view</field>
+        <field name="model">hotel.guest</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="guest_id" string="ID"/>
+                <field name="full_name" string="Name"/>
+                <field name="phone" string="Phone"/>
+                <field name="email" string="email"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hotel_guest_view_form" model="ir.ui.view">
+        <field name="name">hotel.guest.form.view</field>
+        <field name="model">hotel.guest</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="image" widget="image" class="oe_avatar"/>
+                    <h1>
+                        <field name="guest_id" nolabel="1"/>
+                    </h1>
+                    <group>
+                        <group>
+                            <label for="first_name" string="Name"/>
+                            <div class="o_row">
+                                <field name="first_name" nolabel="1" placeholder="First Name"/>
+                                <field name="middle_name" nolabel="1" placeholder="Middle Name"/>
+                                <field name="last_name" nolabel="1" placeholder="Surname"/>
+                            </div>
+                            <field name="full_name"/>
+                            <label for="street" string="Address"/>
+                            <div>
+                                <field name="street" placeholder="Street..."/>
+                                <field name="street2" placeholder="Street2..."/>
+                                <div class="o_row">
+                                    <field name="city" placeholder="City"/>
+                                    <field name="state_id" placeholder="State"/>
+                                    <field name="zip" placeholder="Zip"/>
+                                </div>
+                                <field name="country_id" placeholder="Country"/>
+                            </div>
+                        </group>
+                        <group>
+                            <field name="phone"/>
+                            <field name="gender"/>
+                            <field name="age"/>
+                            <div>
+                                <field name="is_adult"/> Is Adult
+                            </div>
+                            <field name="aadhar_id" placeholder="XXXX XXXX XXXX"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+<!--    <record id="hotel_guest_view_kanban" model="ir.ui.view">-->
+<!--        <field name="name">hotel.guest.kanban.view</field>-->
+<!--        <field name="model">hotel.guest</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <kanban>-->
+<!--                <field name="image"/>-->
+<!--                <templates>-->
+<!--                    <t t-name="card" class="flex-row">-->
+<!--&lt;!&ndash;                            <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>&ndash;&gt;-->
+<!--                            <aside class="o_kanban_aside_full">-->
+<!--                                <t>-->
+<!--                                    <div class="o_kanban_image_fill position-relative w-100">-->
+<!--                                        <field name="avatar_128" alt="Contact image" class="h-100" widget="image" options="{'img_class': 'object-fit-cover'}"/>-->
+<!--                                        <field t-if="record.parent_id.raw_value" name="parent_id" class="position-absolute bottom-0 end-0 w-25 bg-light" widget="image" options="{'preview_image': 'image_128', 'img_class': 'object-fit-contain'}"/>-->
+<!--                                    </div>-->
+<!--                                </t>-->
+<!--                                <t t-else="">-->
+<!--                                    <field name="avatar_128" class="w-100" widget="image" options="{'img_class': 'object-fit-contain w-100 h-100'}"/>-->
+<!--                                </t>-->
+<!--                            </aside>-->
+<!--                            <main class="ps-2 ps-md-0">-->
+<!--                                <div class="mb-1">-->
+<!--                                    <field name="display_name" class="mb-0 fw-bold fs-5"/>-->
+<!--                                    <field t-if="record.parent_id.raw_value and !record.function.raw_value" class="text-muted" name="parent_id"/>-->
+<!--                                    <field t-elif="!record.parent_id.raw_value and record.function.raw_value" class="text-muted" name="function"/>-->
+<!--                                    <div t-elif="record.parent_id.raw_value and record.function.raw_value" class="text-muted">-->
+<!--                                        <field name="function"/> at <field name="parent_id"/>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                                <div t-if="record.city.raw_value or record.country_id.raw_value">-->
+<!--                                    <field name="city"/>-->
+<!--                                    <span t-if="record.city.raw_value and record.country_id.raw_value">, </span>-->
+<!--                                    <field name="country_id"/>-->
+<!--                                </div>-->
+<!--                                <field name="email" class="text-truncate"/>-->
+<!--                                <footer><div/></footer>-->
+<!--                            </main>-->
+<!--                        </t>-->
+<!--                </templates>-->
+<!--            </kanban>-->
+<!--        </field>-->
+<!--    </record>-->
+
+</odoo>

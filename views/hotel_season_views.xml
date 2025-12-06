@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<odoo>
+    <record id="hotel_season_action" model="ir.actions.act_window">
+        <field name="name">Hotel Seasons</field>
+        <field name="res_model">hotel.season</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="hotel_management_hotel_season_view_list" model="ir.ui.view">
+        <field name="name">hotel.season.list.view</field>
+        <field name="model">hotel.season</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="price"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hotel_management_hotel_season_view_form" model="ir.ui.view">
+        <field name="name">hotel.season.form.view</field>
+        <field name="model">hotel.season</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <h1>
+                        <field name="name" nolabel="1" placeholder="e.g., Christmas..."/>
+                    </h1>
+                    <group>
+                        <group>
+                            <field name="start_date"/>
+                        </group>
+                        <group>
+                            <field name="end_date"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

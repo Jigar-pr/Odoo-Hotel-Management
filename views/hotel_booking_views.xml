@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+
+    <record id="hotel_management_hotel_booking_action" model="ir.actions.act_window">
+        <field name="name">Hotels Booking</field>
+        <field name="res_model">hotel.booking</field>
+        <field name="view_mode">list,form,kanban</field>
+    </record>
+
+    <record id="hotel_management_hotel_booking_view_list" model="ir.ui.view">
+        <field name="name">hotel.booking.list.view</field>
+        <field name="model">hotel.booking</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="booking_id" string="ID" />
+                <field name="guest_id" string="Guest Name" />
+                <field name="check_in_date" string="Check-In" />
+                <field name="check_out_date" string="Check-Out" />
+            </list>
+        </field>
+    </record>
+
+    <record id="hotel_management_hotel_booking_view_form" model="ir.ui.view">
+        <field name="name">hotel.booking.form.view</field>
+        <field name="model">hotel.booking</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="confirm_booking_action" type="object" string="Confirm Booking"
+                        class="oe_highlight"
+                        invisible="booking_status != 'draft'" />
+                    <button name="check_in_action" type="object" string="Check-In"
+                        class="oe_highlight" invisible="booking_status not in ['confirmed']" />
+                    <button name="check_out_action" type="object" string="Check-Out"
+                        class="oe_highlight"
+                        invisible="booking_status in ['check_out', 'cancelled', 'draft', 'confirmed']" />
+                    <button name="cancel_booking_action" type="object" string="Cancel"
+                        invisible="booking_status in ['cancelled', 'room_alloted', 'check_out']" />
+                    <field name="booking_status" widget="statusbar"
+                        statusbar_visible="draft,confirmed,room_alloted,check_out" />
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Paid" bg_color="text-bg-success"
+                        invisible="payment_status != 'paid'" />
+                    <div class="oe_button_box" name="button_box"
+                        invisible="booking_status == 'draft'">
+                        <button name="action_show_invoice" type="object" class="oe_stat_button"
+                            string="Invoice" icon="fa-pencil-square-o" />
+                    </div>
+                    <!--                    <field name="room_image" widget="image" class="oe_avatar"/>-->
+                    <h1>
+                        <field name="booking_id" nolable="1" readonly="1" />
+                    </h1>
+                    <group>
+                        <group string="guest details">
+                            <field name="guest_id" string="Guest Name" required="1" />
+                            <!--                            <field name="room_type_id"/>-->
+                            <field name="adults" readonly="1"/>
+                            <field name="childs" readonly="1"/>
+                            <field name="aadhar_id" />
+                        </group>
+                        <group string="Booking details">
+                            <field name="booking_status" invisible="1"/>
+                            <field name="hotel_room_pricelist_id" string="Pricelist" readonly="booking_status != 'draft'"/>
+                            <field name="hotel_id" required="1" readonly="1"/>
+                            <div class='o_row'>
+                                <label for="check_in_date" string="Check-In" class="fw-bold" />
+                                <field name="check_in_date" required="1" />
+                                <label for="check_out_date" string="Check-Out" class="fw-bold" />
+                                <field name="check_out_date" required="1" />
+                            </div>
+                        </group>
+                        <notebook>
+                            <page string="Rooms">
+                                <button name="add_room_action" string="Add Room"
+                                    class="oe_highlight" type="object"
+                                    invisible="booking_status != 'draft'" />
+                                <field name="hotel_room_line_ids"
+                                    readonly="booking_status != 'draft'">
+                                    <list create="0" no_open="1">
+                                        <!-- <control>
+                                            <button name="add_room_action" string="Add Room"
+                                                type="object" class="px-4 btn-link" />
+                                        </control> -->
+                                        <field name="booking_id" />
+                                        <field name="room_id" />
+                                        <field name="room_type_id" />
+                                        <field name="max_adults" />
+                                        <field name="max_childs" />
+                                        <field name="base_price" string="Base Price" optional="hide" />
+                                        <field name="discount_amount" string="Discount" />
+                                        <field name="increased_price" optional="hide" />
+                                        <field name="price_per_night" />
+                                        <button name="acction_add_meal" type="object"
+                                            string="Add Meal" class="oe_highlight"
+                                            invisible="booking_status != 'room_alloted'" />
+                                    </list>
+                                </field>
+                                <group class="oe_subtotal_footer oe_right" name="sale_total">
+                                    <div class="oe_subtotal_footer_separator oe_inline o_td_label">
+                                        <label for="total_amount" />
+                                    </div>
+                                    <field name="total_amount" nolabel="1" readonly="1"
+                                        class="oe_subtotal_footer_separator" widget="monetary" />
+                                </group>
+                            </page>
+                            <page string="Members" invisible="adults == 1 and childs == 1">
+                                <field name="member_ids" readonly="member_ids_length == (adults + childs)">
+                                    <list editable="bottom">
+                                        <field name="guest_id"
+                                            readonly='aadhar_id == parent.aadhar_id' />
+                                        <field name="full_name"
+                                            readonly='aadhar_id == parent.aadhar_id' />
+                                        <field name="gender"
+                                            readonly='aadhar_id == parent.aadhar_id' />
+                                        <field name="aadhar_id" optional="hide"
+                                            readonly='aadhar_id == parent.aadhar_id' />
+                                        <field name="phone" />
+                                        <field name="email" optional="hide"
+                                            readonly='aadhar_id == parent.aadhar_id' />
+                                        <field name="age" required="1" />
+                                        <field name="is_adult" readonly="1" />
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Extra Info">
+                                <group>
+                                    <field name="booking_date" readonly="1" />
+                                    <field name="days_booked_for" />
+                                    <field name="cancellation_reason"
+                                        string="Booking Cancellation Reason" readonly="1"
+                                        invisible="booking_status != 'cancelled'" />
+                                </group>
+                            </page>
+                        </notebook>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="hotel_management_hotel_booking_view_kanban" model="ir.ui.view">
+        <field name="name">hotel.booking.kanban.view</field>
+        <field name="model">hotel.booking</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <templates>
+                    <t t-name="card">
+                        <widget name="web_ribbon" title="draft" bg_color="text-bg-info"
+                            invisible="booking_status != 'draft'" />
+                        <widget name="web_ribbon" title="confirmed" bg_color="text-bg-success"
+                            invisible="booking_status != 'confirmed'" />
+                        <widget name="web_ribbon" title="room alloted" bg_color="text-bg-warning"
+                            invisible="booking_status != 'room_alloted'" />
+                        <widget name="web_ribbon" title="cancelled" bg_color="text-bg-danger"
+                            invisible="booking_status != 'cancelled'" />
+                        <widget name="web_ribbon" title="check-out" bg_color="text-bg-danger"
+                            invisible="booking_status != 'check_out'" />
+                        <div class="col-4">
+                            <aside class="o_kanban_aside_full">
+                                <!-- <t t-if="!record.is_company.raw_value">
+                                    <div class="o_kanban_image_fill position-relative w-100">
+                                        <field name="avatar_128" alt="Contact image" class="h-100" widget="image" options="{'img_class':
+                            'object-fit-cover'}"/>
+                                        <field t-if="record.parent_id.raw_value" name="parent_id" class="position-absolute bottom-0 end-0
+                            w-25 bg-light" widget="image" options="{'preview_image': 'image_128',
+                            'img_class': 'object-fit-contain'}"/>
+                                    </div>
+                                </t> -->
+                                <div class="o_kanban_image_full position-relative w-100">
+                                    <field name="image" class="h-100" widget="image"
+                                        options="{'img_class': 'object-fit-contain w-100 h-100'}" />
+                                </div>
+                            </aside>
+                        </div>
+                        <main class="ps-2 ps-md-0">
+
+                            <div class="oe_kanban_details mb-1">
+                                <div>
+                                    <strong>
+                                        <h1>
+                                            <field name="booking_id" />
+                                        </h1>
+                                    </strong>
+                                </div>
+                                <div>
+                                    <field name="guest_id" />
+                                    <br />
+                                    <br />
+                                    <strong>
+                                        Hotel:
+                                    </strong>
+                                    <field name="hotel_id" />
+                                </div>
+                                <div>
+                                    <strong>
+                                        Check-In Date:
+                                    </strong>
+                                    <field name="check_in_date" />
+                                    <br />
+                                    <strong>
+                                        Check-Out Date:
+                                    </strong>
+                                    <field name="check_out_date" />
+                                </div>
+                                <div>
+                                    <h3>
+                                        <span class="fw-bold">Payeble Amount: <field
+                                                name="total_amount" />
+                                        </span>
+                                    </h3>
+                                </div>
+                            </div>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+</odoo>

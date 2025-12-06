@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<odoo>
+
+    <menuitem id="hotel_management_root_menu" name="Hotel" action="hotel_management_hotel_action">
+
+        <!--        <menuitem id="hotel_hotel_main_menu" name="Hotel"  sequence="1"/>-->
+        <menuitem id="hotel_hotel_booking" name="Bookings"
+            action="hotel_management_hotel_booking_action" sequence="1" />
+
+        <menuitem id="hotel_management_hotel_configuration_menu" name="Configuration" sequence="3">
+            <menuitem id="hotel_contact_menu" name="Contacts" sequence="1">
+                <menuitem id="hotel_contact_guest_menu" name="Guest" action="hotel_guest_action" />
+            </menuitem>
+
+            <menuitem id="hotel_housekeeping_menu" name="Housekeeping" sequence="2">
+                <menuitem
+                    id="hotel_housekeeping_staff_menu"
+                    name="Staff"
+                    sequence="1"
+                    action="hotel_housekeeping_staff_action" />
+                <menuitem
+                    id="hotel_housekeeping_service_menu"
+                    name="Services"
+                    sequence="2"
+                    action="hotel_housekeeping_services_action" />
+                <menuitem
+                    id="hotel_housekeeping_planning_menu"
+                    name="Planning"
+                    sequence="3"
+                    action="hotel_housekeeping_planning_action" />
+                <menuitem
+                    id="hotel_housekeeping_attendance_menu"
+                    name="Staff Check-In/Check-Out"
+                    sequence="4"
+                    action="hotel_housekeeping_attendance_action" />
+                <menuitem
+                    id="hotel_housekeeping_type_menu"
+                    name="Maintenance Types"
+                    sequence="5"
+                    action="hotel_housekeeping_maintenance_type_action" />
+            </menuitem>
+
+            <menuitem
+                id="hotel_restaurent_menu"
+                name="Restaurent"
+                sequence="3">
+                <menuitem
+                    id="hotel_restaurent_type_menu"
+                    name="Restaurent"
+                    sequence="1"
+                    action="hotel_restaurent_action" />
+                <menuitem
+                    id="hotel_restaurent_food_menu"
+                    name="Restaurent Foods"
+                    sequence="2"
+                    action="hotel_restaurent_food_action" />
+            </menuitem>
+
+            <menuitem id="hotel_management_hotel_rooms" name="Rooms" sequence="4">
+                <menuitem id="hotel_configuration_hotel_room_type" name="Room Types"
+                    action="hotel_room_type_action"
+                    sequence="1" />
+                <menuitem id="hotel_configuration_hotel_room_price" name="Room Pricelist"
+                    action="hotel_room_price_action"
+                    sequence="2" />
+                <menuitem id="hotel_room_specification" name="Room Specifications"
+                    action="hotel_room_specification_action" sequence="3" />
+                <menuitem id="hotel_room_menu" name="Rooms"
+                    action="hotel_configuration_hotel_room_action" sequence="4" />
+            </menuitem>
+
+            <menuitem id="hotel_configuration_hotel" name="Hotels" sequence="5">
+                <menuitem id="hotel_season_menu" name="Seasons" action="hotel_season_action"
+                    sequence="2" />
+                <menuitem id="hotel_configuration_hotel_amenity" name="Amenities"
+                    action="hotel_amenity_action"
+                    sequence="3" />
+                <menuitem id="hotel_configuration_hotel_policy" name="Policies"
+                    action="hotel_policy_action"
+                    sequence="4" />
+                <menuitem id="hotel_hotel_menu" name="Hotels"
+                    action="hotel_configuration_hotel_action" sequence="5" />
+            </menuitem>
+
+            <menuitem
+                id="hotel_reports_menu"
+                name="Reports"
+                sequence="6">
+                <menuitem
+                    id="hotel_report_issue_menu"
+                    name="Report Issue"
+                    sequence="1"
+                    action="hotel_report_issue_action" />
+                <menuitem
+                    id="hotel_show_report_issue_show_menu"
+                    name="Show Report Issues"
+                    sequence="2"
+                    action="hotel_show_report_issue_action" />
+            </menuitem>
+        </menuitem>
+    </menuitem>
+
+</odoo>

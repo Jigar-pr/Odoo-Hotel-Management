@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="hotel_housekeeping_staff_action" model="ir.actions.act_window">
+        <field name="name">Hotel Housekeeping Staff</field>
+        <field name="res_model">hotel.housekeeping.staff</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_housekeeping_staff_form" model="ir.ui.view">
+        <field name="name">housekeeping.staff.form</field>
+        <field name="model">hotel.housekeeping.staff</field>
+        <field name="arch" type="xml">
+            <form string="Housekeeping Staff">
+                <sheet>
+                    <field name="image" widget="image" class="oe_avatar" />
+                    <group>
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                        <field name="age" />
+                        <field name="job_role" />
+                        <field name="is_active" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_housekeeping_staff_list" model="ir.ui.view">
+        <field name="name">housekeeping.staff.lsit</field>
+        <field name="model">hotel.housekeeping.staff</field>
+        <field name="arch" type="xml">
+            <list string="Housekeeping Staff">
+                <field name="name" />
+                <field name="job_role" />
+                <field name="is_active" />
+            </list>
+        </field>
+    </record>
+
+
+</odoo>

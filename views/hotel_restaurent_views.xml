@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="hotel_restaurent_action" model="ir.actions.act_window">
+        <field name="name">Hotel Restaurent</field>
+        <field name="res_model">hotel.restaurent</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="hotel_restaurent_view_list" model="ir.ui.view">
+        <field name="name">hotel.restaurent.view.list</field>
+        <field name="model">hotel.restaurent</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="hotel_id" />
+            </list>
+        </field>
+    </record>
+
+    <record id="hotel.restaurent_view_form" model="ir.ui.view">
+        <field name="name">hotel.restaurent.view.form</field>
+        <field name="model">hotel.restaurent</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <h1>
+                            <field name="name" placeholder="Restaurent Name..."/>
+                        </h1>
+                        <!-- <field name="room_id" /> -->
+                        <!-- <field name="booking_id" /> -->
+                        <field name="hotel_id" />
+                    </group>
+                    <notebook>
+                        <page string="Foods">
+                            <field name="food_ids" options="{'no_create': True}">
+                                <list>
+                                    <field name="name" />
+                                    <field name="food_price" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Orders">
+                            <field name="order_id"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>

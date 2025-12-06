@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<odoo>
+    <record id="hotel_management_hotel_room_pricelist_item_action" model="ir.actions.act_window">
+        <field name="name">Room Pricelist Rules</field>
+        <field name="res_model">hotel.room.pricelist.item</field>
+        <field name="view_mode">form</field>
+    </record>
+
+    <record id="hotel_management_hotel_room_pricelist_item_view_form" model="ir.ui.view">
+        <field name="name">hotel.room.pricelist.item.form.view</field>
+        <field name="model">hotel.room.pricelist.item</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="applied_to" widget="radio" options="{'horizontal': True}" invisible="1"/>
+                            <field name="room_type_id" string="Room Type"/>
+                            <label for="type">Offer Type</label>
+                            <div>
+                                <!-- <field name="is_season" string="Season"/> -->
+                                <field name="type" widget="radio" options="{'horizontal': True}"/>
+                                <!-- <strong>
+                                    Season
+                                </strong> -->
+                            </div>
+                            <field name="discount" widget="radio" options="{'horizontal': True}" invisible="type != 'discount'"/>
+                            <label for="percent_price" string="Percentage" invisible="discount == 'fixed_price' or type != 'discount'"/>
+                            <div class="o_row gap-3" invisible="discount == 'fixed_price' or type != 'discount'">
+                                <field name="percent_price" />
+                                <span>%</span>
+                                <span>on</span>
+                                Base Price
+                            </div>
+                            <field name="fixed_price" invisible="discount == 'percentage' or type != 'discount'"/>
+                            <!-- <field name="min_rooms" invisible="1"/> -->
+                            <field name="season_id" invisible="type != 'season'"/>
+                            <field name="increase_price" invisible="type != 'season'"/>
+                            <!--                            <field name="end_date" invisible="1"/>-->
+                            <!--                            <field name="start_date" placeholder="start date"/>-->
+                            <!--                            <field name="end_date"/>-->
+                        </group>
+                        <group>
+                            
+                            <field name="base_price" string="Base Price" />
+                            <field name="total_price" string="Total Price" />
+                            <!-- <field name="season_price" invisible="type != 'season'"/> -->
+                            <field name="start_date" string="Validity Period" widget="daterange"
+                                   options="{'end_date_field': 'end_date'}"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

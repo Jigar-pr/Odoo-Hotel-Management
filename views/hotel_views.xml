@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+
+    <record id="hotel_management_hotel_view_list" model="ir.ui.view">
+        <field name="name">hotel.list.view</field>
+        <field name="model">hotel.hotel</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="location" />
+                <field name="landmark" />
+                <field name="rating" />
+            </list>
+        </field>
+    </record>
+
+    <record id="hotel_management_hotel_view_kanban" model="ir.ui.view">
+        <field name="name">hotel.kanban.view</field>
+        <field name="model">hotel.hotel</field>
+        <field name="arch" type="xml">
+            <kanban
+                default_group_by="city"
+                records_draggable="0"
+                create="0"
+            >
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_details">
+                            <h3>
+                                <center>
+                                    <field name="name" />
+                                </center>
+                            </h3>
+                            <center>
+                                <div>
+                                    <field name="hotel_image" widget="image" />
+                                </div>
+                                <div>
+                                    <center>Ratting <field name="rating" widget="priority"
+                                            readonly="1" />
+                                    </center>
+                                </div>
+                            </center>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="hotel_configuration_hotel_view_kanban" model="ir.ui.view">
+        <field name="name">hotel.configuration.kanban.view</field>
+        <field name="model">hotel.hotel</field>
+        <field name="arch" type="xml">
+            <kanban
+                default_group_by="city"
+                records_draggable="0"
+            >
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_details">
+                            <h3>
+                                <center>
+                                    <field name="name" />
+                                </center>
+                            </h3>
+                            <div>
+                                <field name="hotel_image" widget="image" />
+                            </div>
+                            <div>
+                                <center>Ratting <field name="rating" widget="priority" readonly="1" />
+                                </center>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="hotel_management_hotel_view_form" model="ir.ui.view">
+        <field name="name">hotel.form.view</field>
+        <field name="model">hotel.hotel</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <header>
+                    <button name="action_show_room" string="Show Rooms" type="object"
+                        class="oe_highlight" />
+
+                </header>
+                <sheet>
+                    <field name="hotel_image" widget="image" class="oe_avatar" readonly="1" />
+                    <h1>
+                        <field name="name" nolabel="1" readonly="1" />
+                    </h1>
+                    <group>
+                        <group>
+                            <label for="location" string="Location" />
+                            <div>
+                                <field name="location" placeholder="Street..." readonly="1" />
+                                <field name="landmark" placeholder="Landmark" readonly="1" />
+                                <div class="o_row">
+                                    <field name="city" placeholder="City" readonly="1" />
+                                    <field name="state_id" placeholder="State" readonly="1" />
+                                    <field name="zip" placeholder="Zip" readonly="1" />
+                                </div>
+                                <field name="country_id" placeholder="Country" readonly="1" />
+                            </div>
+                            <field name="landmark" readonly="1" />
+                            <field name="rating" widget="priority" readonly="1" />
+                        </group>
+                        <group>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Amenities">
+                            <!--                            <field name="room_ids"/>-->
+                            <group string="Hotel Amenities and services">
+                                <field name="amenity_ids" string="Amenities"
+                                    widget="many2many_checkboxes" readonly="1" />
+                                <!--                                <field name="service_ids" string="Services"/>-->
+                            </group>
+                        </page>
+                        <page string="Policies">
+                            <field name="policy_ids">
+                                <list create="0" delete="0" no_open="1">
+                                    <field name="name" />
+                                    <field name="description" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="hotel_configuration_hotel_view_form" model="ir.ui.view">
+        <field name="name">hotel.configuration.form.view</field>
+        <field name="model">hotel.hotel</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="hotel_image" widget="image" class="oe_avatar" />
+                    <h1>
+                        <field name="name" nolabel="1" />
+                    </h1>
+                    <group>
+                        <group>
+                            <label for="location" string="Location" />
+                            <div>
+                                <field name="location" placeholder="Street..." />
+                                <field name="landmark" placeholder="Landmark" />
+                                <div class="o_row">
+                                    <field name="city" placeholder="City" />
+                                    <field name="state_id" placeholder="State" />
+                                    <field name="zip" placeholder="Zip" />
+                                </div>
+                                <field name="country_id" placeholder="Country" />
+                            </div>
+                            <field name="rating" widget="priority" />
+                            <field name="restaurent_id"/>
+                        </group>
+                        <group>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Amenities">
+                            <!--                            <field name="room_ids"/>-->
+                            <group string="Hotel Amenities and services">
+                                <field name="amenity_ids" string="Amenities"
+                                    widget="many2many_checkboxes" />
+                                <!--                                <field name="service_ids" string="Services"/>-->
+                            </group>
+                        </page>
+                        <page string="Policies">
+                            <field name="policy_ids">
+                                <list>
+                                    <field name="name" />
+                                    <field name="description" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="hotel_management_hotel_action" model="ir.actions.act_window">
+        <field name="name">Hotels</field>
+        <field name="res_model">hotel.hotel</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="view_ids"
+            eval="[(5, 0, 0),
+                (0, 0, {'view_mode': 'kanban', 'view_id': ref('hotel_management_hotel_view_kanban')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('hotel_management_hotel_view_form')})]" />
+    </record>
+
+    <record id="hotel_configuration_hotel_action" model="ir.actions.act_window">
+        <field name="name">Hotel Configuration</field>
+        <field name="res_model">hotel.hotel</field>
+        <field name="view_mode">kanban,form</field>
+        <field name="view_ids"
+            eval="[(5, 0, 0),
+                (0, 0, {'view_mode': 'kanban', 'view_id': ref('hotel_configuration_hotel_view_kanban')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('hotel_configuration_hotel_view_form')})]" />
+    </record>
+
+</odoo>

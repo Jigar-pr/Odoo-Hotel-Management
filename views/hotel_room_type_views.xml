@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<odoo>
+    <record id="hotel_room_type_action" model="ir.actions.act_window">
+        <field name="name">Hotel Room Type</field>
+        <field name="res_model">hotel.room.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="hotel_management_hotel_room_type_view_list" model="ir.ui.view">
+        <field name="name">hotel.room.type.list.view</field>
+        <field name="model">hotel.room.type</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <!--                <field name="start_date"/>-->
+                <field name="price"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hotel_management_hotel_room_type_view_form" model="ir.ui.view">
+        <field name="name">hotel.room.type.form.view</field>
+        <field name="model">hotel.room.type</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" name="%(hotel.hotel_room_price_action)d" type="action"
+                                icon="fa-list-ul" string="Pricelist">
+<!--                            <span class="o_stat_text" invisible="pricelist_item_count == 1">-->
+<!--                                Rules-->
+<!--                            </span>-->
+<!--                            <span class="o_stat_text" invisible="pricelist_item_count != 1">-->
+<!--                                Rule-->
+<!--                            </span>-->
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <h1>
+                                <field name="name" placeholder="e.g., Single..."/>
+                            </h1>
+                            <field name="price" string="Base Price"/>
+                        </group>
+                        <notebook>
+                            <page string="Room Configuration">
+                                <gourp string="Room services and amenities">
+
+                                </gourp>
+                                <group string="Number of person allowed">
+                                    <group>
+                                        <field name="max_adult" string="Max Adult"/>
+                                        <field name="capacity" string="Total Capacity" readonly="1"/>
+                                    </group>
+                                    <group>
+                                        <field name="max_child" string="Max Children"/>
+                                    </group>
+                                    <!--                                     <field name="capacity" string="Total Capacity"/>-->
+                                </group>
+                            </page>
+                        </notebook>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+</odoo>
